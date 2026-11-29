@@ -26,46 +26,33 @@ RewriteRule ^/?wiki(/(.*))?$ /index.php?title=$2 [L,QSA]
 # 3. Optionale Weiterleitung: Wenn jemand nur die nackte Domain aufruft, zur Hauptseite schicken
 RewriteRule ^/*$ /index.php [L,QSA]
 
-<Directory /var/lib/mediawiki/>
+<Directory {{ mediawiki_path_lib }}/>
 	Options +FollowSymLinks
 	AllowOverride All
-	<IfVersion >= 2.3>
-		Require all granted
-	</IfVersion>
-	<IfVersion < 2.3>
-		order allow,deny
-		allow from all
-	</IfVersion>
+	Require all granted
 </Directory>
 
 # some directories must be protected
-<Directory /var/lib/mediawiki/config>
+# php_admin_flag ist eine mod_php-Direktive. Auf diesem Host laeuft PHP
+# ueber php-fpm (proxy_fcgi), deshalb PHP-Dateien hier direkt verbieten.
+<Directory {{ mediawiki_path_lib }}/config>
 	Options -FollowSymLinks
 	AllowOverride None
-    <IfModule mod_php7.c>
-        php_admin_flag engine off
-    </IfModule>
-    <IfModule mod_php5.c>
-        php_admin_flag engine off
-    </IfModule>
+    <FilesMatch "\.(?i:php[0-9]?|phtml|phar)$">
+        Require all denied
+    </FilesMatch>
 </Directory>
-<Directory /var/lib/mediawiki/images>
+<Directory {{ mediawiki_path_lib }}/images>
 	Options -FollowSymLinks
 	AllowOverride None
-    <IfModule mod_php7.c>
-        php_admin_flag engine off
-    </IfModule>
-    <IfModule mod_php5.c>
-        php_admin_flag engine off
-    </IfModule>
+    <FilesMatch "\.(?i:php[0-9]?|phtml|phar)$">
+        Require all denied
+    </FilesMatch>
 </Directory>
-<Directory /var/lib/mediawiki/upload>
+<Directory {{ mediawiki_path_lib }}/upload>
 	Options -FollowSymLinks
 	AllowOverride None
-    <IfModule mod_php7.c>
-        php_admin_flag engine off
-    </IfModule>
-    <IfModule mod_php5.c>
-        php_admin_flag engine off
-    </IfModule>
+    <FilesMatch "\.(?i:php[0-9]?|phtml|phar)$">
+        Require all denied
+    </FilesMatch>
 </Directory>
