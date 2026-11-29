@@ -23,9 +23,13 @@
     src: "{{ mediawiki_logo }}"
     dest: "{{ mediawiki_path_lib }}/images"
     mode: '0644'
+    user: www-data
+    group: www-data
 
 - name: Install - Opennet Favicon kopieren
   ansible.builtin.copy:
     src: "favicon.ico"
     dest: "{{ mediawiki_path_lib }}/images"
     mode: '0644'
+    user: www-data
+    group: www-data

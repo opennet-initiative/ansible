@@ -1,6 +1,9 @@
 # {{ ansible_managed }}
 
-DocumentRoot /var/lib/mediawiki
+DocumentRoot {{ mediawiki_path_lib }}
+
+# Favicon auch unter /favicon.ico bereitstellen (Datei liegt in images/)
+Alias /favicon.ico {{ mediawiki_path_lib }}/images/favicon.ico
 
 RewriteEngine On
 
