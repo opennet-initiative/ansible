@@ -39,4 +39,8 @@ SSLOptions +StdEnvVars
   SSLRequire %{SSL_CLIENT_S_DN_CN} in { "{{ mailman_admin_allowed_users|join('", "') }}" }
 </LocationMatch>
 
+# client cert error handling
+RewriteEngine on
+RewriteCond %{SSL:SSL_CLIENT_VERIFY} !=SUCCESS
+RewriteRule .? - [F]
 ErrorDocument 403 "An authorized Opennet client certificate is required to access this site."
