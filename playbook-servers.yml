@@ -16,7 +16,8 @@
 
 - hosts: gateway_server
   roles:
-    - basic-server
+    - role: basic-server
+      tags: basic-server      
     - role: olsr
       tags: olsr
     - role: olsr2
