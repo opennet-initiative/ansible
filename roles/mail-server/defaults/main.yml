@@ -1,6 +1,18 @@
 mailserver_domain: "opennet-initiative.de"
 mailserver_mailinglist_domain: "lists.opennet-initiative.de"
 mailserver_mailinglist_host: "kazama.opennet-initiative.de"
+
+# TEMPORÄR: Alte @list.opennet-initiative.de-Adressen auf die neuen
+# @lists.opennet-initiative.de-Listen umleiten. Beim SMTP-Empfang wird
+# zusätzlich der Header X-Opennet-Legacy-Recipient gesetzt, damit die
+# Herkunft aus @list... auch im Postfach eines Listenmitglieds sichtbar ist.
+# Sobald die alten Adressen hier nicht mehr verwendet werden, können sie
+# gelöscht werden.
+mailserver_legacy_list_addresses:
+  admin: admin
+  crew: crew
+  vorstand: vorstand
+
 mailserver_hostname_alias: "mail2.{{ mailserver_domain }}"
 mailserver_hostname: "{{ short_hostname }}.{{ mailserver_domain }}"
 mailserver_postmaster: "postmaster@opennet-initiative.de"

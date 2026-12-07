@@ -1,0 +1,9 @@
+# {{ ansible_managed }}
+# TEMPORÄR: Alte @list.opennet-initiative.de-Adressen auf die neuen
+# @lists.opennet-initiative.de-Listen umbiegen.
+# Nur die hier aufgeführten Adressen werden akzeptiert; alle anderen
+# @list...-Empfänger werden von Postfix abgelehnt.
+# Entfernen, sobald die alten Adressen nicht mehr verwendet werden.
+{% for old, new in mailserver_legacy_list_addresses.items() %}
+{{ old }}@list.opennet-initiative.de {{ new }}@lists.opennet-initiative.de
+{% endfor %}

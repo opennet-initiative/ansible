@@ -1,3 +1,14 @@
+# TEMPORÄR: Maps für die alten @list.opennet-initiative.de-Adressen.
+# Vor dem Postfix-Restart erzeugen, damit die .db-Dateien vorhanden sind.
+# Entfernen, sobald die alten Adressen nicht mehr verwendet werden.
+- name: postmap virtual_alias
+  command: postmap /etc/postfix/tables/virtual_alias
+  notify: restart postfix
+
+- name: postmap legacy_list_access
+  command: postmap /etc/postfix/tables/legacy_list_access
+  notify: restart postfix
+
 - name: restart postfix
   service:
     name: postfix

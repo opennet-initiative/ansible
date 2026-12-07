@@ -85,3 +85,24 @@
     group: root
     mode: 0664
   notify: postmap relay_domains
+
+# TEMPORÄR: Alte @list.opennet-initiative.de-Adressen auf @lists... umbiegen
+# und die Herkunft per Header X-Opennet-Legacy-Recipient markieren.
+# Entfernen, sobald die alten Adressen nicht mehr verwendet werden.
+- name: postfix - Kopiere virtual_alias map für alte @list...-Adressen
+  template:
+    src: "postfix/virtual_alias"
+    dest: "/etc/postfix/tables/virtual_alias"
+    owner: postfix
+    group: root
+    mode: 0664
+  notify: postmap virtual_alias
+
+- name: postfix - Kopiere legacy_list_access map für alte @list...-Adressen
+  template:
+    src: "postfix/legacy_list_access"
+    dest: "/etc/postfix/tables/legacy_list_access"
+    owner: postfix
+    group: root
+    mode: 0664
+  notify: postmap legacy_list_access

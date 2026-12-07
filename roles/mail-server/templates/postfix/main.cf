@@ -81,7 +81,9 @@ transport_maps = hash:/etc/postfix/tables/transport
 # Postfix soll als Relay für einige Domain fungieren, z.B. lists.opennet-initiative.de
 relay_domains = hash:/etc/postfix/tables/relay_domains
 # Nur berechtigte Emails weiterleiten. Wird benötigt, um Emails für lists.opennet-initiative.de anzunehmen.
+# TEMPORÄR: 'legacy_list_access' erlaubt Mails an die alten @list...-Adressen. Löschen, wenn @list nicht mehr genuttz wird.
 smtpd_recipient_restrictions =
+    check_recipient_access hash:/etc/postfix/tables/legacy_list_access,
     permit_mynetworks,
     permit_sasl_authenticated,
     reject_unauth_destination,
@@ -95,7 +97,18 @@ proxy_read_maps =       proxy:mysql:/etc/postfix/sql/aliases.cf
                         proxy:mysql:/etc/postfix/sql/domains.cf
                         proxy:mysql:/etc/postfix/sql/mailboxes.cf
 
-virtual_alias_maps = proxy:mysql:/etc/postfix/sql/aliases.cf
+# TEMPORÄR: Alte @list.opennet-initiative.de-Adressen auf die neuen
+# @lists.opennet-initiative.de-Listen umbiegen. Die Domain ist eine reine
+# Alias-Domain; nur die in tables/virtual_alias aufgeführten Empfänger
+# werden akzeptiert, alle anderen werden abgelehnt.
+# list.opennet-initiative.de darf nicht in ViMbAdmin als Mailbox-Domain
+# eingetragen sein.
+# Die Herkunft wird über smtpd_recipient_restrictions und
+# tables/legacy_list_access als Header X-Opennet-Legacy-Recipient markiert.
+# Entferne den Großteil hier (siehe commit), sobald die alten @list Adressen nicht mehr verwendet werden.
+virtual_alias_domains = $virtual_alias_maps list.opennet-initiative.de
+virtual_alias_maps = hash:/etc/postfix/tables/virtual_alias, proxy:mysql:/etc/postfix/sql/aliases.cf
+
 virtual_mailbox_maps = proxy:mysql:/etc/postfix/sql/mailboxes.cf
 # comply with warning: "do not list domain ... in BOTH mydestination and virtual_mailbox_domains"
 mydestination =

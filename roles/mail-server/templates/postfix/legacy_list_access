@@ -1,0 +1,7 @@
+# {{ ansible_managed }}
+# TEMPORÄR: Kennzeichnet Mails an die alten @list.opennet-initiative.de-Adressen
+# mit dem Header X-Opennet-Legacy-Recipient.
+# Entfernen, sobald die alten Adressen nicht mehr verwendet werden.
+{% for old in mailserver_legacy_list_addresses %}
+{{ old }}@list.opennet-initiative.de PREPEND X-Opennet-Legacy-Recipient: {{ old }}@list.opennet-initiative.de
+{% endfor %}
