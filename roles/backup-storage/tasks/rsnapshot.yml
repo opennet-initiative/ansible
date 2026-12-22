@@ -1,7 +1,7 @@
 - name: rsnapshot - installieren (bis Buster)
   apt: 
     pkg: rsnapshot 
-  when: ansible_distribution_major_version|int <= 10
+  when: ansible_facts['distribution_major_version']|int <= 10
 
 # TODO: Bei Debian Bullseye ist rsnapshot entfernt worden
 # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=986709
@@ -10,7 +10,7 @@
 - name: rsnapshot - installieren (ab Bullseye)
   apt:
     deb: "{{ rsnapshot_debian_url }}/{{ rsnapshot_debian11_file }}"
-  when: ansible_distribution_major_version|int >= 11
+  when: ansible_facts['distribution_major_version']|int >= 11
 
 - name: rsnapshot - Konfigurationsdatei übertragen
   template:

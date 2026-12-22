@@ -38,7 +38,6 @@
          line="	SSLProtocol all -SSLv3 -TLSv1 -TLSv1.1"
   notify: restart apache2
   when: le_bin.stat.exists
-#  when: ansible_distribution_major_version|int <= 11
 
 - name: https - Apache SSL Modul sichere Cipher Reichenfolge aktivieren
   lineinfile:

@@ -1,13 +1,13 @@
 - name: olsr - Software installieren (bis Buster)
   apt:
     pkg: olsrd-plugins
-  when: ansible_distribution_major_version|int <= 10
+  when: ansible_facts['distribution_major_version']|int <= 10
 
 # Bei Debian Bullseye ist olsrd entfernt worden # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=943202
 # Für Bullseye und Bookworm liegt ein selbst kompiliertes Installationspaket unter https://downloads.opennet-initiative.de/debian/
 # Die folgenden Blöcke sind explizit pro Debian Version, sodass es leicht ist alte Releases hier zu entfernen.
 - name: olsr (Bullseye)
-  when: ansible_distribution_major_version|int == 11
+  when: ansible_facts['distribution_major_version']|int == 11
   block:
     - name: olsr - Abhängigkeit gpslib vorbereiten
       apt:
@@ -48,7 +48,7 @@
         - olsrd_nameservice.so.0.4
 
 - name: olsr (Bookworm)
-  when: ansible_distribution_major_version|int == 12
+  when: ansible_facts['distribution_major_version']|int == 12
   block:
     - name: olsr - Abhängigkeit gpslib vorbereiten
       apt:
@@ -89,7 +89,7 @@
         - olsrd_nameservice.so.0.4
 
 - name: olsr (Trixie)
-  when: ansible_distribution_major_version|int == 13
+  when: ansible_facts['distribution_major_version']|int == 13
   block:
     - name: olsr - Abhängigkeit gpslib vorbereiten
       apt:
@@ -113,7 +113,7 @@
 
 
 - name: olsr (Debian14+)
-  when: ansible_distribution_major_version|int >= 14
+  when: ansible_facts['distribution_major_version']|int >= 14
   fail:
     msg: "Für Debian 14 und später ist noch kein olsrd Paket verfügbar."
 
