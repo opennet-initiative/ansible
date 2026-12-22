@@ -3,3 +3,5 @@ monitor_url_internal: "https://monitor-internal.opennet-initiative.de/"
 monitor_url_mesh: "https://monitor.on"
 monitor_web_user: "www-data"
 monitor_web_path: "/var/www/monitor"
+
+api_url: "https://api.opennet-initiative.de/"
