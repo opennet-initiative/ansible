@@ -1,3 +1,6 @@
+# Infotext for file headers
+ansible_managed: "ACHTUNG - verwaltet via ansible - siehe https://docs.opennet-initiative.de/wiki/Server_Installation/Ansible"
+
 # Ausgehender E-Mail Server bei Opennet
 mail_relay_host: relayhost.opennet-initiative.de
 # Submission-Port für authentifizierte Relay-Clients (nicht Port 25 weil hier keine Authentifizierung erlaubt ist)
