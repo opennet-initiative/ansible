@@ -1,8 +1,8 @@
 = Überblick =
-Diese Rolle installiert die Opennet Munin Rolle.
+Diese Rolle installiert die Opennet Monitor-Server Rolle.
 
 Enthalten sind:
-* Paketinstallation
+* Paketinstallation Munin
 * Patch um Logging zu reduzieren
 
 = Konfiguration =
