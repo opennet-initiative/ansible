@@ -122,7 +122,7 @@
 
 - hosts: howmei.on
   roles:
-    - munin
+    - monitor-server
 
 - hosts: yurika.on
   roles:
