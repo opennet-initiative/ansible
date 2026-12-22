@@ -14,7 +14,7 @@
         pkg: libgps28
 
     - name: olsr - installieren (amd64)
-      when: ansible_facts['architecture‘] == 'amd64' or ansible_facts['architecture‘] == 'x86_64'
+      when: ansible_facts['architecture'] == 'amd64' or ansible_facts['architecture'] == 'x86_64'
       block:
         - name: olsr - Software installieren (amd64)
           apt:
@@ -25,7 +25,7 @@
             deb: "{{ olsr_debian_url }}/{{ olsr_plugins_debian11_amd }}"
 
     - name: olsr - installieren (arm64)
-      when: ansible_facts['architecture‘] == 'aarch64'
+      when: ansible_facts['architecture'] == 'aarch64'
       block:
         - name: olsr - Software installieren (arm64)
           apt:
@@ -74,6 +74,7 @@
         - name: olsr - Plugins installieren (arm64)
           apt:
             deb: "{{ olsr_debian_url }}/{{ olsr_plugins_debian12_arm }}"
+      when: ansible_facts['architecture'] == 'amd64' or ansible_facts['architecture'] == 'x86_64'
 
     # Das selbst kompilierte olsrd sucht in /usr/lib
     # Vorübergehend daher ein Symlink erstellen.
@@ -95,7 +96,7 @@
         pkg: libgps30t64
 
     - name: olsr - installieren (amd64)
-      when: ansible_facts['architecture‘] == 'amd64' or ansible_facts['architecture‘] == 'x86_64'
+      when: ansible_facts['architecture'] == 'amd64' or ansible_facts['architecture'] == 'x86_64'
       block:
         - name: olsr - Software installieren (amd64)
           apt:
@@ -106,7 +107,7 @@
             deb: "{{ olsr_debian_url }}/{{ olsr_plugins_debian13_amd }}"
 
     - name: olsr - installieren (arm64)
-      when: ansible_facts['architecture‘] == 'aarch64'
+      when: ansible_facts['architecture'] == 'aarch64'
       ansible.builtin.pause:
         prompt: "TODO: Für arm64 ist noch keine olsrd Pakete verfügbar. Dies muss noch erstellt werden. Hierfür wird ein arm64 Server benötigt."
 
