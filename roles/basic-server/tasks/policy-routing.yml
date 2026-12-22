@@ -7,8 +7,9 @@
     state: directory
     mode: '0755'
 
-- name: policy-routing - Erstelle OLSR Routing Tabellendatei
+- name: policy-routing - Erstelle OLSR Routing Tabellendatei (ab Trixie)
   file:
     path: "{{ iproute2_rt_tables }}"
-    state: touch
+    state: file
     mode: '0644'
+  when: ansible_facts['distribution_major_version']|int > 12

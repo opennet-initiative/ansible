@@ -6,4 +6,4 @@
 - include_tasks: opennetca.yml
 - include_tasks: munin-node.yml
 - include_tasks: apt-debian.yml
-- include_tasks: prepare-policy-routing.yml
+- include_tasks: policy-routing.yml
