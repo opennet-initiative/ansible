@@ -10,13 +10,36 @@ olsr_interfaces:
 
 letsencrypt_certificates:
   - { on_tld_base: monitor }
+  - { on_tld_base: monitor-internal }
 
 apache2_sites:
   - { name: monitor }
+  - { name: monitor-internal }
 
-#Erreichbarkeit aus dem Internet temporär deaktiviert wegen zu vieler Anfragen dummer KI Crawler
-#domain_proxy_redirect:
-#  - { on_tld_base: monitor, ip: "{{ olsr_main_ip }}", port: 80, service: http }
-#  - { on_tld_base: monitor, ip: "{{ olsr_main_ip }}", port: 443, service: https }
+domain_proxy_redirect:
+  - { on_tld_base: monitor, ip: "{{ olsr_main_ip }}", port: 80, service: http }
+  - { on_tld_base: monitor, ip: "{{ olsr_main_ip }}", port: 443, service: https }
+  - { on_tld_base: monitor-internal, ip: "{{ olsr_main_ip }}", port: 80, service: http }
+  - { on_tld_base: monitor-internal, ip: "{{ olsr_main_ip }}", port: 443, service: https }
+
+monitor_allowed_users:
+  - henningrieger.client.on
+  - joergpeeck.client.on
+  - larskruse.client.on
+  - mathiasmahnke.client.on
+  - philippmarkwardt.client.on
+  - martingarbe.client.on
+  - matthiasmeisser.client.on
+  - christophkottke.client.on
+  - janconrads.client.on
+  - kaiuweeckhardt.client.on
+  - carstenvogel.client.on
+  - johannesschuetzel.client.on
+  - reneborrmann.client.on
+  - tobiasmeyer.client.on
+  - friedrichmeincke.client.on
+  - thomasschmidt.client.on
+  - reinhardlange.client.on
+  - chriskossahl.client.on
 
 debian_release: bookworm 

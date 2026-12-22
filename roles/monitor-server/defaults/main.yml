@@ -1,0 +1,5 @@
+monitor_name: "Opennet Monitoring"
+monitor_url_internal: "https://monitor-internal.opennet-initiative.de/"
+monitor_url_mesh: "https://monitor.on"
+monitor_web_user: "www-data"
+monitor_web_path: "/var/www/monitor"

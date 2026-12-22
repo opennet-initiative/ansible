@@ -1,0 +1,25 @@
+- name: web - Verzeichnisse anlegen
+  file:
+    path: "{{ item }}"
+    state: directory
+    owner: "{{ monitor_web_user }}"
+    group: "{{ monitor_web_user }}"
+  with_items:
+    - "{{ monitor_web_path }}"
+
+- name: web - Opennet Logo / Favicon kopieren
+  copy: 
+    src: "web/{{ item }}" 
+    dest: "{{ monitor_web_path }}/"
+    owner: "{{ monitor_web_user }}"
+    group: "{{ monitor_web_user }}"
+  with_items:
+    - "Opennet_logo_quer.gif"
+    - "favicon.ico"
+
+- name: web - Index Datei übertragen
+  template:
+    src: "web/index.html"
+    dest: "{{ monitor_web_path }}/"
+    owner: "{{ monitor_web_user }}"
+    group: "{{ monitor_web_user }}"
