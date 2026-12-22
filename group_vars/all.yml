@@ -19,4 +19,4 @@ on_default_top_level_domains:
 # Ab Trixie hat sich der Speicherort der rt_tables von /etc/iproute2/rt_tables zu /usr/share/iproute2/rt_tables geändert. 
 # Für alle Trixie-Server werden wir /etc/iproute2/rt_tables.d/opennet.conf verwenden, damit die Konfiguration auch bei einem Wechsel der Distribution erhalten bleibt.
 # Siehe hierzu auch basic-server/tasks/prepare-policy-routing.yml
-iproute2_rt_tables: "{{ '/etc/iproute2/rt_tables' if ansible_distribution_major_version|int <= 12 else '/etc/iproute2/rt_tables.d/opennet.conf' }}"
+iproute2_rt_tables: "{{ '/etc/iproute2/rt_tables' if ansible_facts['distribution_major_version']|int <= 12 else '/etc/iproute2/rt_tables.d/opennet.conf' }}"
