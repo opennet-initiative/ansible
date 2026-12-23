@@ -1,0 +1,95 @@
+- name: install - Prüfe Debian-Version und Paketarchitektur
+  assert:
+    that:
+      - ansible_facts.os_family == "Debian"
+      - ansible_facts.distribution_major_version in olsr_debian_olsrd_versions
+      - ansible_facts.architecture in olsr_debian_platforms
+    fail_msg: >-
+      Nicht unterstützte Plattform:
+      Debian {{ ansible_facts.distribution_major_version }}
+      / {{ ansible_facts.architecture }}
+
+- name: install - Software installieren (bis Buster)
+  apt:
+    pkg:
+      - "{{ olsr_image }}"
+      - "{{ olsr_image_plugins }}"
+  when: ansible_facts['distribution_major_version']|int <= 10
+  notify: restart olsrd
+
+# Bei Debian Bullseye ist olsrd entfernt worden # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=943202
+
+- name: install - Software installieren (ab Bullseye)
+  when: ansible_facts['distribution_major_version']|int >= 11
+  block:
+
+    - name: olsr - Installiere Abhängigkeit gpslib
+      apt:
+        pkg: "{{ olsr_debian_gpslib_versions[ansible_facts.distribution_major_version] }}"
+      notify: restart olsrd
+
+    - name: olsr - Erfasse installierte Paketversionen
+      package_facts:
+        manager: apt
+
+    - name: olsr - Prüfe notwendige Installation oder Aktualisierung
+      set_fact:
+        olsr_needs_install: >-
+          {{ 
+             olsr_debian_olsrd_versions[ansible_facts.distribution_major_version] not in
+             (ansible_facts.packages.get(olsr_image, []) | map(attribute='version') | list)
+             or
+             olsr_debian_olsrd_versions[ansible_facts.distribution_major_version] not in
+             (ansible_facts.packages.get(olsr_image_plugins, []) | map(attribute='version') | list)
+          }}
+
+    - name: olsr - Herunterladen der OLSR Debian-Packete
+      get_url:
+        url: "{{ item.url }}"
+        dest: "/tmp/{{ item.filename }}"
+        mode: "0644"
+      loop:
+        - url: "{{ olsr_debian_url }}/{{ olsr_image }}_{{ olsr_debian_olsrd_versions[ansible_facts.distribution_major_version] }}_{{ olsr_debian_platforms[ansible_facts.architecture] }}+deb{{ ansible_facts.distribution_major_version }}.deb"
+          filename: "{{ olsr_image }}.deb"
+        - url: "{{ olsr_debian_url }}/{{ olsr_image_plugins }}_{{ olsr_debian_olsrd_versions[ansible_facts.distribution_major_version] }}_{{ olsr_debian_platforms[ansible_facts.architecture] }}+deb{{ ansible_facts.distribution_major_version }}.deb"
+          filename: "{{ olsr_image_plugins }}.deb"
+      when: olsr_needs_install
+
+    - name: olsr - Installiere die OLSR Debian-Pakete
+      shell: 
+        cmd: "apt-get install -y /tmp/{{ olsr_image }}.deb /tmp/{{ olsr_image_plugins }}.deb"
+      when: olsr_needs_install
+      changed_when: olsr_needs_install
+      notify: restart olsrd
+
+    # Das selbst kompilierte olsrd sucht in /usr/lib
+    # Vorübergehend daher ein Symlink erstellen.
+    - name: olsr - Plugins Symlink txtinfo + httpinfo
+      file:
+        src: "/usr/lib/olsrd/{{ item }}"
+        dest: "/usr/lib/{{ item }}"
+        state: link
+      loop: "{{ olsr_plugins }}"
+      notify: restart olsrd
+
+- name: olsr - Konfiguration erstellen
+  template:
+    src: "olsrd.conf"
+    dest: "/etc/olsrd/"
+  notify: restart olsrd
+
+- name: olsr - Dienst aktivieren
+  lineinfile:
+    dest: "/etc/default/olsrd"
+    backrefs: yes
+    regexp: 'START_OLSRD'
+    line: 'START_OLSRD="YES"'
+  notify: restart olsrd
+
+- name: olsr - Interface 'wlan' abschalten
+  lineinfile:
+    dest: "/etc/default/olsrd"
+    backrefs: yes
+    regexp: '^DAEMON_OPTS=(.*)'
+    line: '#DAEMON_OPTS=\1'
+  notify: restart olsrd
