@@ -1,11 +1,11 @@
-- name: rsync installieren
+- name: source-hosts - rsync installieren
   apt: 
     name: rsync
   delegate_to: root@{{ backup_source_host.name }}
 
 # mittels des "rrsync"-Skripts lassen sich die Aktionen des Backup-Servers auf ein Minimum (Lese-Zugriff) beschraenken
 # Ab Debian Bullseye wird es bereits als Symlink in /usr/bin/rrsync bereit gestellt
-#- name: rrsync bereitstellen
+#- name: source-hosts - rrsync bereitstellen
 #  copy:
 #    src: /usr/share/doc/rsync/scripts/rrsync
 #    dest: /usr/local/bin/rrsync
@@ -14,26 +14,26 @@
 #  delegate_to: root@{{ backup_source_host.name }}
 
 # Somit müssen wir mit Debian Bullseye den alten Symlink wieder entfernen
-#- name: rrsync alte Kopie entfernen (Bullseye)
+#- name: source-hosts - rrsync alte Kopie entfernen (Bullseye)
 #  file: 
 #    path: /usr/local/bin/rrsync
 #    state: absent
 #  delegate_to: root@{{ backup_source_host.name }}
 
-- name: öffentlichen Teil des ssh-Server-Schlüssels abholen
+- name: source-hosts - öffentlichen Teil des SSH-Server-Schlüssels abholen
   command: cat /etc/ssh/ssh_host_rsa_key.pub
   delegate_to: root@{{ backup_source_host.name }}
   changed_when: False
   check_mode: no
   register: ssh_server_key_public
 
-- name: ssh-Server-Schlüssel in known_hosts importieren
+- name: source-hosts - SSH-Server-Schlüssel in known_hosts importieren
   known_hosts:
     name={{ backup_source_host.name }}
     key="{{ backup_source_host.name }} {{ ssh_server_key_public.stdout }}"
     state=present
 
-- name: Backup-ssh-Schlüssel übertragen
+- name: source-hosts - Backup-SSH-Schlüssel übertragen
   authorized_key:
     user=root
     key={{ backup_storage_ssh_public_key.stdout }}
@@ -41,7 +41,7 @@
     state=present
   delegate_to: root@{{ backup_source_host.name }}
 
-- name: veraltete Backup-ssh-Schlüssel löschen
+- name: source-hosts - veraltete Backup-SSH-Schlüssel löschen
   authorized_key:
     user=root
     key={{ item }}

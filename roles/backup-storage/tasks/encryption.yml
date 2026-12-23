@@ -1,16 +1,16 @@
-- name: Verschlüsselung - cryptsetup installieren
+- name: encryption - cryptsetup installieren
   apt: 
     pkg: cryptsetup
     state: present 
     install_recommends: no
 
-- name: Verschlüsselung - Skript kopieren
+- name: encryption - Skript kopieren
   template:
     src: oni-init-crypto
     dest: /usr/local/bin/
     mode: 0755
 
-- name: Verschlüsselung - Crypto-Hinweis kopieren
+- name: encryption - Crypto-Hinweis kopieren
   copy:
     src: profile.d/oni-init-crypto.sh
     dest: /etc/profile.d/

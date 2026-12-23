@@ -17,15 +17,21 @@
     src: rsnapshot.conf
     dest: /etc/rsnapshot.conf
 
-- name: rsnapshot - cron-Jobs übertragen
+- name: rsnapshot - Cron-Jobs übertragen
   template:
     src: rsnapshot.cron
     dest: /etc/cron.d/rsnapshot
 
-- name: rsnapshot - ssh-Schlüssel erzeugen
+- name: rsnapshot - Vorhandenen SSH-Schlüssel ermitteln
+  stat:
+    path: "{{ backup_storage_ssh_private_key_path }}"
+  register: ssh_key_stat
+
+- name: rsnapshot - SSH-Schlüssel erzeugen
   user:
-    name=root
-    generate_ssh_key=true
-    ssh_key_bits=4096
-    ssh_key_comment=backup-{{ ansible_hostname }}
-    ssh_key_file={{ backup_storage_ssh_public_key_path }}
+    name: root
+    generate_ssh_key: true
+    ssh_key_bits: 4096
+    ssh_key_comment: "backup-{{ ansible_facts['nodename'] }}"
+    ssh_key_file: "{{ backup_storage_ssh_public_key_path }}"
+  when: not ssh_key_stat.stat.exists
