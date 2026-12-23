@@ -20,6 +20,7 @@ backup_storage_source_hosts:
   - name: goat.on
   - name: hoshino.on
   - name: nagare.on
+  - name: misumaru.on-i.de
   # Gateways
   - name: erina.on
   - name: megumi.on
