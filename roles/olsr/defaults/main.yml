@@ -30,6 +30,8 @@ olsr_debian_gpslib_versions:
 olsr_debian_platforms:
   "amd64": "amd64"
   "x86_64": "amd64"
+  "arm64": "arm64"
+  "aarch64": "arm64"
 olsr_plugins:
   - "olsrd_txtinfo.so.1.1"
   - "olsrd_httpinfo.so.0.1"
