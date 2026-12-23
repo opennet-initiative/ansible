@@ -11,7 +11,8 @@ selben Commit angepasst werden.
 
 | Control-Node | Python | Status |
 | --- | --- | --- |
-| Ubuntu 24.04 | 3.12.3 | getestet durch Martin |
+| Ubuntu 24.04 | 3.12.3 | | getestet |
+| MacOS 27 | 3.15.2 | getestet |
 
 Tragt gern eure Systemkonfiguration hier ein.
 
