@@ -2,9 +2,10 @@
 Diese Rolle installiert den OLSR Deamon.
 
 Enthalten sind:
-* Paketinstallation
+* Paketinstallation (auf Basis Opennet DEB Pakete, siehe defaults)
 * Erzeugen einer OLSR Konfiguration:
-    * Verwendung selbstgewählter Announcements oder Announcements auf Basis der opennet-typischen Top-Level-Domains
+    * Verwendung selbstgewählter Announcements oder 
+    * Announcements auf Basis der opennet-typischen Top-Level-Domains
 * Firewall einrichten:
   * OLSRv1/v2 (udp/269, udp/698)
   * OLSR HTTP-Info (tcp/8080)

@@ -23,16 +23,16 @@
   when: ansible_facts['distribution_major_version']|int >= 11
   block:
 
-    - name: olsr - Installiere Abhängigkeit gpslib
+    - name: install - Installiere Abhängigkeit gpslib
       apt:
         pkg: "{{ olsr_debian_gpslib_versions[ansible_facts.distribution_major_version] }}"
       notify: restart olsrd
 
-    - name: olsr - Erfasse installierte Paketversionen
+    - name: install - Erfasse installierte Paketversionen
       package_facts:
         manager: apt
 
-    - name: olsr - Prüfe notwendige Installation oder Aktualisierung
+    - name: install - Prüfe notwendige Installation oder Aktualisierung
       set_fact:
         olsr_needs_install: >-
           {{ 
@@ -43,7 +43,7 @@
              (ansible_facts.packages.get(olsr_image_plugins, []) | map(attribute='version') | list)
           }}
 
-    - name: olsr - Herunterladen der OLSR Debian-Packete
+    - name: install - Herunterladen der OLSR Debian-Packete
       get_url:
         url: "{{ item.url }}"
         dest: "/tmp/{{ item.filename }}"
@@ -55,7 +55,7 @@
           filename: "{{ olsr_image_plugins }}.deb"
       when: olsr_needs_install
 
-    - name: olsr - Installiere die OLSR Debian-Pakete
+    - name: install - Installiere die OLSR Debian-Pakete
       shell: 
         cmd: "apt-get install -y /tmp/{{ olsr_image }}.deb /tmp/{{ olsr_image_plugins }}.deb"
       when: olsr_needs_install
@@ -64,7 +64,7 @@
 
     # Das selbst kompilierte olsrd sucht in /usr/lib
     # Vorübergehend daher ein Symlink erstellen.
-    - name: olsr - Plugins Symlink txtinfo + httpinfo
+    - name: install - Plugins Symlink txtinfo + httpinfo
       file:
         src: "/usr/lib/olsrd/{{ item }}"
         dest: "/usr/lib/{{ item }}"
@@ -72,13 +72,13 @@
       loop: "{{ olsr_plugins }}"
       notify: restart olsrd
 
-- name: olsr - Konfiguration erstellen
+- name: install - Konfiguration erstellen
   template:
     src: "olsrd.conf"
     dest: "/etc/olsrd/"
   notify: restart olsrd
 
-- name: olsr - Dienst aktivieren
+- name: install - Dienst aktivieren
   lineinfile:
     dest: "/etc/default/olsrd"
     backrefs: yes
@@ -86,7 +86,7 @@
     line: 'START_OLSRD="YES"'
   notify: restart olsrd
 
-- name: olsr - Interface 'wlan' abschalten
+- name: install - Interface 'wlan' abschalten
   lineinfile:
     dest: "/etc/default/olsrd"
     backrefs: yes
