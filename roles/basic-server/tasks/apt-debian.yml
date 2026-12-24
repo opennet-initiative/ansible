@@ -30,7 +30,7 @@
     suites: 
       - "{{ debian_release }}"
       - "{{ debian_release }}-updates"
-    components: "{{ apt_debian_components | union(debian_additional_components) }}"
+    components: "{{ apt_debian_components + debian_additional_components }}"
   register: updated_apt
   when: ansible_facts['distribution_major_version']|int >= 12
 
@@ -42,7 +42,7 @@
     signed_by: "{{ apt_debian_keyring }}"
     suites:
       - "{{ debian_release }}-security"
-    components: "{{ apt_debian_components | union(debian_additional_components) }}"
+    components: "{{ apt_debian_components + debian_additional_components }}"
   register: updated_apt_security
   when: ansible_facts['distribution_major_version']|int >= 12
 
