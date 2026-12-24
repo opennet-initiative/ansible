@@ -38,8 +38,7 @@ backup_storage_rsnapshot_directory: /media/backup/rsnapshot
 backup_storage_crypto_device: ""
 backup_storage_crypto_mount_points: []
 
-backup_storage_ssh_private_key_path: /root/.ssh/backup-storage_rsa
-backup_storage_ssh_public_key_path: "{{ backup_storage_ssh_private_key_path }}.pub"
+backup_storage_sshkey_path: /root/.ssh/backup-storage_rsa
 
 backup_storage_age_check: /var/log/munin/munin-node.log
 
