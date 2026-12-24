@@ -12,4 +12,6 @@ olsr_interfaces:
 virtualization_wan_bridge_interface: "br-virt-wan"
 
 debian_release: bookworm 
-debian_additional_components: contrib non-free-firmware
+debian_additional_components:
+  - contrib
+  - non-free-firmware

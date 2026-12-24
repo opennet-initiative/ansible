@@ -1,11 +1,59 @@
-- name: apt-debian - sources.list aus Opennet Template anlegen (ab Bullseye)
+- name: apt-install - Prüfe Debian-Release
+  assert:
+    that:
+      - debian_release in debian_releases
+    fail_msg: >-
+      Nicht unterstütztes Release: Debian {{ debian_release }}
+
+- name: apt-debian - Erstelle sources.list aus Opennet Template (Bullseye)
   template:
     src: sources.list
     dest: /etc/apt/sources.list
-  register: updated_apt_debian
-  when: ansible_facts['distribution_major_version']|int >=11   
+  register: updated_apt
+  when: ansible_facts['distribution_major_version']|int == 11
 
-- name: apt-debian - Repository Cache aktualisieren
+# python3-debian is a requirement for the deb822_repository task execution
+- name: apt-debian - Installiere notwendige Software (ab Bookworm)
+  apt:
+    name: 
+      - python3-debian
+      - apt-transport-https 
+    state: present
+  when: ansible_facts['distribution_major_version']|int >= 12
+
+- name: apt-debian - Erstelle debian.sources mit Debian Release (ab Bookwoorm)
+  deb822_repository:
+    name: "{{ apt_debian_name }}"
+    types: "{{ apt_debian_type }}"
+    uris: "https://{{ apt_debian_server }}/debian"
+    signed_by: "{{ apt_debian_keyring }}"
+    suites: 
+      - "{{ debian_release }}"
+      - "{{ debian_release }}-updates"
+    components: "{{ apt_debian_components | union(debian_additional_components) }}"
+  register: updated_apt
+  when: ansible_facts['distribution_major_version']|int >= 12
+
+- name: apt-debian - Erweitere debian.sources um Debian Security (ab Bookwoorm)
+  deb822_repository:
+    name: "{{ apt_debian_name }}-security"
+    types: "{{ apt_debian_type }}"
+    uris: "https://{{ apt_debian_server }}/debian-security"
+    signed_by: "{{ apt_debian_keyring }}"
+    suites:
+      - "{{ debian_release }}-security"
+    components: "{{ apt_debian_components | union(debian_additional_components) }}"
+  register: updated_apt_security
+  when: ansible_facts['distribution_major_version']|int >= 12
+
+- name: apt-debian - sources.list bereinigen (ab Bookwoorm)
+  file:
+    path: /etc/apt/sources.list
+    state: absent
+  register: updated_apt_cleanup
+  when: ansible_facts['distribution_major_version']|int >= 12
+
+- name: apt-debian - Aktualisiere Repository Cache
   apt:
     update_cache: yes
-  when: updated_apt_debian.changed
+  when: updated_apt.changed or updated_apt_security.changed or updated_apt_cleanup.changed

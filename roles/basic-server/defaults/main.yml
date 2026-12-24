@@ -28,9 +28,26 @@ opennet_locale_lang: de_DE.UTF-8
 opennet_locale_language: de_DE:en_EN
 
 # APT Repository
+apt_debian_name: "debian"
+apt_debian_type: "deb"
 apt_debian_server: "deb.debian.org"
-apt_debian_components: "main"
+apt_debian_keyring: "/usr/share/keyrings/debian-archive-keyring.gpg"
+apt_debian_components:
+  - main
 
+# APT Repository Defaults
+debian_release:
+debian_additional_components: []
+
+# APT Repository Debian Releases
+debian_releases:
+  - buster
+  - bullseye
+  - bookworm
+  - trixie
+  #- forky
+  #- duke
+ 
 # Host Dateien
 hostfiles:
   - /etc/hostname
