@@ -60,7 +60,7 @@
         cmd: "apt-get install -y /tmp/{{ olsr_image }}.deb /tmp/{{ olsr_image_plugins }}.deb"
       when: olsr_needs_install
       changed_when: olsr_needs_install
-      notify: restart olsrd
+      notify: start olsrd
 
     # Das selbst kompilierte olsrd sucht in /usr/lib
     # Vorübergehend daher ein Symlink erstellen.

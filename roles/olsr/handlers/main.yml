@@ -5,10 +5,21 @@
   command: /etc/network/if-up.d/on-policy-routing-olsr
 
 - name: restart ferm
-  service: name=ferm state=restarted
+  service: 
+    name: ferm 
+    state: restarted
 
 - name: restart munin-node
-  service: name=munin-node state=restarted
+  service: 
+    name: munin-node
+    state: restarted
 
 - name: restart olsrd
-  service: name=olsrd state=restarted
+  service:
+    name: olsrd
+    state: restarted
+
+- name: start olsrd
+  service:
+    name: olsrd
+    state: started
