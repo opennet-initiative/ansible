@@ -1,0 +1,8 @@
+- name: prepare - öffentlichen ssh-Schlüssel des Backup-Sammlers abholen
+  command:
+    argv:
+      - cat
+      - "{{ backup_storage_sshkey_path }}.pub"
+  register: backup_storage_ssh_public_key
+  changed_when: False
+  check_mode: False
