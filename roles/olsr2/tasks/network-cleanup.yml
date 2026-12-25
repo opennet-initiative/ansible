@@ -9,8 +9,8 @@
   when: loopback_ula.changed == true
 
 - name: network-cleanup - Prüfe interfaces.d Verzeichnis
-  find:
-    paths: /etc/network/interfaces.d
+  stat:
+    path: /etc/network/interfaces.d
   register: interfaced_dir
 
 - name: network-cleanup - Entferne interface.d Einbindung
@@ -20,7 +20,7 @@
     state: absent
     create: no
     backup: yes
-  when: interfaced_dir.matched == 0
+  when: interfaced_dir.stat.isdir | default(false)
 
 - name: network-cleanup - Entferne alte systemd-networkd Konfiguration
   file:
