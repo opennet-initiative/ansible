@@ -1,23 +1,23 @@
-- name: vimbadmin - Datenbank anlegen
-  mysql_db:
+- name: database-vimbadmin - Datenbank anlegen
+  ansible.mariadb.mariadb_db:
     name: vimbadmin
     login_unix_socket: "{{ mailserver_mysql_socket }}"
     state: present
   register: create_vimbadmin_db
 
-- name: vimbadmin - Datenbank Passwort vorbereiten
+- name: database-vimbadmin - Datenbank Passwort vorbereiten
   command: "openssl rand -base64 12"
   register: vimbadmin_db_pass
   when: create_vimbadmin_db.changed
 
-- name: vimbadmin - Datenbank Passwort sichern
+- name: database-vimbadmin - Datenbank Passwort sichern
   copy:
     content: "{{ vimbadmin_db_pass.stdout }}"
     dest: "{{ vimbadmin_db_pass_file }}"
   when: create_vimbadmin_db.changed
 
-- name: vimbadmin - Datenbank Benutzer anlegen
-  mysql_user:
+- name: database-vimbadmin - Datenbank Benutzer anlegen
+  ansible.mariadb.mariadb_user:
     name: vimbadmin
     password: "{{ vimbadmin_db_pass.stdout }}"
     priv: "vimbadmin.*:ALL"
@@ -27,7 +27,7 @@
   register: create_vimbadmin_user
   when: create_vimbadmin_db.changed
 
-- name: vimbadmin - Konfiguration Datenbank anpassen
+- name: database-vimbadmin - Konfiguration Datenbank anpassen
   ini_file:
     path: "{{ vimbadmin_config }}"
     section: "user"
@@ -39,7 +39,7 @@
     - { opt: "resources.doctrine2.connection.options.password", val: "\"{{ vimbadmin_db_pass.stdout }}\"" }
   when: create_vimbadmin_user.changed
 
-- name: vimbadmin - Datenbank Schema anlegen
+- name: database-vimbadmin - Datenbank Schema anlegen
   shell:
     cmd: "php bin/doctrine2-cli.php orm:schema-tool:create"
     chdir: "{{ vimbadmin_path }}"
