@@ -5,3 +5,5 @@ monitor_web_user: "www-data"
 monitor_web_path: "/var/www/monitor"
 
 api_url: "https://api.opennet-initiative.de/"
+
+dev_url: "https://dev.opennet-initiative.de/"
