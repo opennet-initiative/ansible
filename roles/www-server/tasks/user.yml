@@ -21,3 +21,5 @@
   become: yes
   become_user: "{{ hugo_user }}"
   become_method: su
+  register: hugo_git
+  changed_when: hugo_git.before | default('') != hugo_git.after | default('')
