@@ -1,23 +1,23 @@
-- name: Database - Installiere MariaDb Server und Client
-  ansible.builtin.apt:
+- name: database - Installiere MariaDb Server und Client
+  apt:
     name: "{{ packages }}"
   vars:
     packages:
       - mariadb-server
       - mariadb-client
 
-- name: Database - Mediawiki Datenbank einrichten
-  community.mysql.mysql_db:
+- name: database - Mediawiki Datenbank einrichten
+  ansible.mariadb.mariadb_db:
     name: mediawiki
-    login_unix_socket: "{{ mediawiki_mysql_socket }}"
+    login_unix_socket: "{{ mediawiki_sql_socket }}"
     state: present
 
 # Passwort muss geändert werden auf dem Host; hier nur Initialpasswort
-- name: Database - Mediawiki Datenbank Benutzer einrichten
-  community.mysql.mysql_user:
+- name: database - Mediawiki Datenbank Benutzer einrichten
+  ansible.mariadb.mariadb_user:
     name: mediawiki
     password: mediawiki
     update_password: on_create
     priv: "mediawiki.*:ALL,GRANT"
-    login_unix_socket: "{{ mediawiki_mysql_socket }}"
+    login_unix_socket: "{{ mediawiki_sql_socket }}"
     state: present
