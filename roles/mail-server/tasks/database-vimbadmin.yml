@@ -1,7 +1,7 @@
 - name: database-vimbadmin - Datenbank anlegen
   ansible.mariadb.mariadb_db:
     name: vimbadmin
-    login_unix_socket: "{{ mailserver_mysql_socket }}"
+    login_unix_socket: "{{ mailserver_sql_socket }}"
     state: present
   register: create_vimbadmin_db
 
@@ -23,7 +23,7 @@
     priv: "vimbadmin.*:ALL"
     update_password: on_create
     column_case_sensitive: true
-    login_unix_socket: "{{ mailserver_mysql_socket }}"
+    login_unix_socket: "{{ mailserver_sql_socket }}"
   register: create_vimbadmin_user
   when: create_vimbadmin_db.changed
 
