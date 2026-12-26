@@ -91,8 +91,8 @@
       tags: wireguard-server
     #- role: gluon-l3-olsrv2-gateway  # Rolle beinhaltet derzeit nur Doku
     #   tags: gluon-l3-olsrv2-gateway
-    - role: gluon-l2-batman-gateway
-      tags: gluon-l2-batman-gateway
+    #- role: gluon-l2-batman-gateway  # Rolle war unvollständig / Ausführungsfehler
+    #  tags: gluon-l2-batman-gateway
 
 # mediawiki in development
 - hosts: hikaru.on
@@ -108,12 +108,6 @@
   roles:
     - service-discovery
     - nameserver-primary
-
-# Gluon+Babel Tests
-- hosts: itsuki.on-i.de
-  roles:
-    - basic-server
-    # - gluon-l3  # Rolle beinhaltet derzeit nur Doku
 
 # Mitgliederverwaltung Debian 10
 - hosts: nagare.on
