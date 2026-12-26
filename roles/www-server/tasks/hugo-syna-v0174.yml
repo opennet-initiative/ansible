@@ -1,0 +1,76 @@
+# hugo 0.133 at Debian Trixie needs some patches for the syna theme
+
+- name: hugo - Opennet Hugo Theme Syna Google-Analystics Patch prüfen
+  command:
+    argv:
+      - grep
+      - -q
+      - _internal/google_analytics_async.html
+      - themes/syna/layouts/partials/js.html
+  args:
+    chdir: "{{ hugo_home }}/static-frontpage"
+  register: syna_old_analytics_template
+  changed_when: false
+  failed_when: false
+
+- name: hugo - Opennet Hugo Theme Syna Google-Analystics Patch anwenden
+  command:
+    argv:
+      - git
+      - -C
+      - themes/syna
+      - apply
+      - ../../syna-google-analytics.patch
+  args:
+    chdir: "{{ hugo_home }}/static-frontpage"
+  when: syna_old_analytics_template.rc == 0
+
+- name: hugo - Opennet Hugo Theme Syna Template-List Patch prüfen
+  command:
+    argv:
+      - grep
+      - -q
+      - "\" .CurrentSection.File.Dir \""
+      - themes/syna/layouts/_default/list.html
+  args:
+    chdir: "{{ hugo_home }}/static-frontpage"
+  register: syna_template_list_patch_needed
+  changed_when: false
+  failed_when: false
+
+- name: hugo - Opennet Hugo Theme Syna Template-List Patch anwenden
+  command:
+    argv:
+      - git
+      - -C
+      - themes/syna
+      - apply
+      - ../../syna-template-list.patch
+  args:
+    chdir: "{{ hugo_home }}/static-frontpage"
+  when: syna_template_list_patch_needed.rc == 0
+
+- name: hugo - Opennet Hugo Theme Syna Template-Fragments Patch prüfen
+  command:
+    argv:
+      - grep
+      - -q
+      - "real_page.CurrentSection.File.Dir"
+      - themes/syna/layouts/partials/helpers/fragments.html
+  args:
+    chdir: "{{ hugo_home }}/static-frontpage"
+  register: syna_template_fragments_patch_needed
+  changed_when: false
+  failed_when: false
+
+- name: hugo - Opennet Hugo Theme Syna Template-Fragments Patch anwenden
+  command:
+    argv:
+      - git
+      - -C
+      - themes/syna
+      - apply
+      - ../../syna-template-fragments.patch
+  args:
+    chdir: "{{ hugo_home }}/static-frontpage"
+  when: syna_template_fragments_patch_needed.rc == 0

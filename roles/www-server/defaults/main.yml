@@ -1,3 +1,4 @@
 hugo_user: "hugo"
 hugo_home: "/home/{{ hugo_user }}"
 hugo_shell: "/bin/bash"
+hugo_syna_tag: "v0.17.4"
