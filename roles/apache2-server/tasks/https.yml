@@ -8,17 +8,39 @@
   apt: pkg=dehydrated-apache2 state=present
   when: le_bin.stat.exists
 
-- name: https - Letsencrypt Zertifikate vorhanden?
+- name: https - Letsencrypt Zertifikate (on_tld_base) vorhanden?
   stat:
     path: "/var/lib/dehydrated/certs/{{ item.on_tld_base }}.{{ apache2_tld_base }}/cert.pem"
   with_items: "{{ letsencrypt_certificates }}"
-  register: le_cert
+  register: le_cert_base
+  when: le_bin.stat.exists and item.on_tld_base is defined
+
+- name: https - Letsencrypt Zertifikate (domains) vorhanden?
+  stat:
+    path: "/var/lib/dehydrated/certs/{{ item.1 }}/cert.pem"
+  loop: "{{ query('subelements', letsencrypt_certificates, 'domains', {'skip_missing': true}) }}"
+  register: le_cert_domains
   when: le_bin.stat.exists
 
-- name: https - Letsencrypt Cron Job ausführen 
-  shell: "/usr/bin/dehydrated --cron --domain {{ item.item.on_tld_base }}.{{ apache2_tld_base }}"
-  with_items: "{{ le_cert.results }}"
-  when: item.stat.exists == false
+- name: https - Letsencrypt Cron Job (on_tld_base) ausführen 
+  command: 
+    argv: 
+      - /usr/bin/dehydrated
+      - --cron 
+      - --domain 
+      - "{{ item.item.on_tld_base }}.{{ apache2_tld_base }}"
+  with_items: "{{ le_cert_base.results }}"
+  when: item.stat.exists is defined and not item.stat.exists
+
+- name: https - Letsencrypt Cron Job (domains) ausführen
+  command:
+    argv:
+      - /usr/bin/dehydrated
+      - --cron
+      - --domain
+      - "{{ item.item.1 }}"
+  loop: "{{ le_cert_domains.results }}"
+  when: item.stat.exists is defined and not item.stat.exists
 
 - name: https - Apache SSL Modul aktivieren
   apache2_module:
