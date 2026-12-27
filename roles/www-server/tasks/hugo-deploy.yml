@@ -1,0 +1,8 @@
+- name: hugo-deploy - Opennet Hugo Webseite generieren
+  command: ./on-hugo-deploy-prod.sh
+  args:
+    chdir: "{{ hugo_home }}/static-frontpage"
+  become: yes
+  become_user: "{{ hugo_user }}"
+  become_method: su
+  when: hugo_git.before | default('') != hugo_git.after | default('')
