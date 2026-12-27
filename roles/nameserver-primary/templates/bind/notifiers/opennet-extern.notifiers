@@ -1,7 +1,16 @@
 // {{ ansible_managed }}
 
 also-notify {
-  83.169.55.5;       // b.ns14.net (InternetX, Hosteurope)
-  217.160.113.32;    // b.ns14.net (InternetX, Schlundtech)
-  2001:7f0:1000::70; // pns.avxn.de (Schaffhausen, Ralph Oesker)
+  // a.ns14.net (InternetX, Primary)
+  217.160.80.161;
+  2001:8d8:fe:53:217:160:80:161;
+  // b.ns14.net (InternetX, Secondary)
+  217.160.81.161;
+  2001:8d8:fe:53:217:160:81:161;
+  // c.ns14.net (InternetX, Secondary)
+  185.132.35.161; 
+  2607:f1c0:fe:53:185:132:35:161;
+  // d.ns14.net
+  185.132.34.161;
+  2607:f1c0:fe:53:185:132:34:161;
 };

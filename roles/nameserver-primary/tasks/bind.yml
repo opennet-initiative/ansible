@@ -27,7 +27,7 @@
 - name: bind - Nameserver Notifier konfigurieren
   template:
     src: bind/notifiers/{{ item }}
-    dest: /etc/bin/notifiers/
+    dest: /etc/bind/notifiers/
   with_items:
     - opennet-extern.notifiers
     - opennet-intern.notifiers
