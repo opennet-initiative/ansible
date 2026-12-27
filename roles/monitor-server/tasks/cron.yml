@@ -1,0 +1,16 @@
+- name: cron - Installiere moreutils (chronic)
+  apt:
+    name: moreutils
+
+- name: cron - übertrage on-node-status
+  copy:
+    src: on-node-status.py
+    dest: /usr/local/sbin/on-node-status.py
+    mode: 0755
+
+- name: cron - cron-Job für on-node-status
+  cron:
+    name: on-node-status
+    minute: "*"
+    user: www-data
+    job: "chronic python3 /usr/local/sbin/on-node-status.py --output {{ monitor_web_path }}/{{ monitor_nodestatus }}"

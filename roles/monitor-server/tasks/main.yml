@@ -1,2 +1,3 @@
 - include_tasks: munin.yml
 - include_tasks: web.yml
+- include_tasks: cron.yml

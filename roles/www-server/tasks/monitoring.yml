@@ -13,4 +13,4 @@
     name: on-hugo-lib-update-check
     hour: 14
     minute: 30
-    job: chronic /usr/local/sbin/on-hugo-lib-update-check
+    job: "chronic /usr/local/sbin/on-hugo-lib-update-check"
