@@ -18,12 +18,14 @@ apache2_privacy_removeip: false
 apache2_sites:
   - { name: docs }
   - { name: www }
+  - { name: opennet-initiative.de }
 
 apache2_php: true
 apache2_php_filesize: 20M
 
 letsencrypt_certificates:
   - { on_tld_base: docs }
-  - { on_tld_base: www } 
+  - { on_tld_base: www }
+  - { domains: [opennet-initiative.de] }
 
 debian_release: trixie
