@@ -2,7 +2,7 @@
 buildbot_home: "/var/lib/buildbot" 
 
 # worker
-buildbot_worker_name: "{{ ansible_hostname }}"
+buildbot_worker_name: "{{ short_hostname }}"
 buildbot_worker_path: "{{ buildbot_home }}/workers/{{ buildbot_worker_name }}"
 
 # controller

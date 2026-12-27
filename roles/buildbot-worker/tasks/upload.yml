@@ -1,3 +1,8 @@
+- name: upload - Vorhandenen SSH-Schlüssel ermitteln
+  stat:
+    path: "{{ buildbot_ssh_private_key_path }}"
+  register: ssh_key_stat
+
 - name: upload - Buildbot Worker SSH Schlüssel erzeugen
   user:
     name: buildbot
@@ -5,8 +10,9 @@
     home: "{{ buildbot_home }}"
     generate_ssh_key: yes
     ssh_key_bits: 4096
-    ssh_key_comment: "buildbot-{{ ansible_hostname }}"
+    ssh_key_comment: "buildbot-{{ short_hostname }}"
     ssh_key_file: "{{ buildbot_ssh_private_key_path }}" 
+  when: not ssh_key_stat.stat.exists
 
 - name: upload - Buildbot Worker SSH Schlüssel (Öffentlicher Teil) abholen
   command: cat {{ buildbot_ssh_public_key_path | quote }}
