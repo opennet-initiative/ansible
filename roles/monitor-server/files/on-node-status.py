@@ -236,9 +236,9 @@ def format_relative(value: datetime, now: datetime) -> str:
 RELATIVE_TIME_SCRIPT = """
 (() => {
   const units = [
-    [31536000, "Jahr", "Jahre"],
-    [2592000, "Monat", "Monate"],
-    [86400, "Tag", "Tage"],
+    [31536000, "Jahr", "Jahren"],
+    [2592000, "Monat", "Monaten"],
+    [86400, "Tag", "Tagen"],
     [3600, "Stunde", "Stunden"],
     [60, "Minute", "Minuten"]
   ];
