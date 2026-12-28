@@ -58,3 +58,7 @@
   service:
     name: dovecot
     state: restarted
+
+- name: update resolvconf
+  command: resolvconf -u
+  changed_when: true             

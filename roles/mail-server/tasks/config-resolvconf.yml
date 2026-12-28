@@ -1,0 +1,7 @@
+- name: config-resolvconf - Setze Localhost als Resolver (via bind)
+  lineinfile:
+    path: /etc/dhcp/dhclient.conf
+    regexp: '^\s*#?\s*prepend\s+domain-name-servers\s+127\.0\.0\.1;\s*$'
+    line: 'prepend domain-name-servers 127.0.0.1;'
+    backup: true
+  notify: update resolvconf
