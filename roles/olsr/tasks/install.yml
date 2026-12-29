@@ -1,4 +1,4 @@
-- name: install - Prüfe Debian-Version und Paketarchitektur
+- name: install - Prüfe OLSR Debian-Version und Paketarchitektur
   assert:
     that:
       - ansible_facts.os_family == "Debian"
@@ -28,7 +28,7 @@
         pkg: "{{ olsr_debian_gpslib_versions[ansible_facts.distribution_major_version] }}"
       notify: restart olsrd
 
-    - name: install - Erfasse installierte Paketversionen
+    - name: install - Erfasse installierte OLSR Paketversionen
       package_facts:
         manager: apt
 
@@ -71,25 +71,3 @@
         state: link
       loop: "{{ olsr_plugins }}"
       notify: restart olsrd
-
-- name: install - Konfiguration erstellen
-  template:
-    src: "olsrd.conf"
-    dest: "/etc/olsrd/"
-  notify: restart olsrd
-
-- name: install - Dienst aktivieren
-  lineinfile:
-    dest: "/etc/default/olsrd"
-    backrefs: yes
-    regexp: 'START_OLSRD'
-    line: 'START_OLSRD="YES"'
-  notify: restart olsrd
-
-- name: install - Interface 'wlan' abschalten
-  lineinfile:
-    dest: "/etc/default/olsrd"
-    backrefs: yes
-    regexp: '^DAEMON_OPTS=(.*)'
-    line: '#DAEMON_OPTS=\1'
-  notify: restart olsrd

@@ -1,0 +1,21 @@
+- name: config - Konfiguration erstellen
+  template:
+    src: "olsrd.conf"
+    dest: "/etc/olsrd/"
+  notify: restart olsrd
+
+- name: config - Dienst aktivieren
+  lineinfile:
+    dest: "/etc/default/olsrd"
+    backrefs: yes
+    regexp: 'START_OLSRD'
+    line: 'START_OLSRD="YES"'
+  notify: restart olsrd
+
+- name: config - Interface 'wlan' abschalten
+  lineinfile:
+    dest: "/etc/default/olsrd"
+    backrefs: yes
+    regexp: '^DAEMON_OPTS=(.*)'
+    line: '#DAEMON_OPTS=\1'
+  notify: restart olsrd
