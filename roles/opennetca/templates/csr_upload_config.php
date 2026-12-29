@@ -16,8 +16,8 @@ $cnFilter = array(
 {% endfor %}
   "" => ""
 );
-$mailto = "Opennet CSR Team <{{ opennetca_mail_csrto }}>";
-$mailfrom = "Opennet CA <opennetca@opennet-initiative.de>";
+$mailto = "Opennet CA Team <{{ opennetca_mail_csrto }}>";
+$mailfrom = "Opennet CA <{{ opennetca_mail_cafrom }}>";
 $mailsubject = "Opennet CA (upload): Signing Request / Zertifikatsanfrage";
 $mailfooter = "-- \r\nOpennet Initiative e.V.\r\nhttps://www.opennet-initiative.de\r\nCA Status: {{ opennetca_url }}";
 // Workaround, 2019-08-30, mixed cert and non-cert HTTPS site 

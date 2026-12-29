@@ -12,7 +12,8 @@ opennetca_list:
 - { ca: "client", cn: "client.on" }
 - { ca: "server", cn: "opennet-initiative.de" }
 opennetca_mail_gpgrc: "/etc/Muttrc.d/gpg.rc"
-opennetca_mail_csrto: "csr@opennet-initiative.de"
+opennetca_mail_csrto: "admin@lists.opennet-initiative.de"
+opennetca_mail_cafrom: "admin@lists.opennet-initiative.de"
 opennetca_url: "https://ca.opennet-initiative.de"
 opennetca_year: "2022"
 # used for backwards compatibility, names changed in 2019
