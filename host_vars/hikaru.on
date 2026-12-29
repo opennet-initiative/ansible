@@ -19,6 +19,10 @@ apache2_sites:
   - { name: docs }
   - { name: www }
   - { name: opennet-initiative.de }
+  - { name: on-i.de }
+  - { name: rostock.freifunk.net }
+  - { name: schwerin.freifunk.net }
+  #- { name: wismar.freifunk.net }
 
 apache2_php: true
 apache2_php_filesize: 20M
@@ -26,6 +30,8 @@ apache2_php_filesize: 20M
 letsencrypt_certificates:
   - { on_tld_base: docs }
   - { on_tld_base: www }
-  - { domains: [opennet-initiative.de] }
+  - { domains: [opennet-initiative.de, on-i.de] }
+  - { domains: [rostock.freifunk.net, schwerin.freifunk.net] }
+  #- { domains: [wismar.freifunk.net] }
 
 debian_release: trixie
