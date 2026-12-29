@@ -1,0 +1,5 @@
+- name: config - OLSR2 Konfiguration erstellen
+  template:
+    src: "olsrd2.conf"
+    dest: "/etc/olsrd2/"
+  notify: restart olsrd2

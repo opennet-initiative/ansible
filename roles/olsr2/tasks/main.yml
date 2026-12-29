@@ -1,6 +1,7 @@
 - include_tasks: network-cleanup.yml
 - include_tasks: network.yml
-- include_tasks: olsr2.yml
+- include_tasks: install.yml
+- include_tasks: config.yml
 - include_tasks: policy-routing.yml
 - include_tasks: ferm.yml
 - include_tasks: munin.yml
