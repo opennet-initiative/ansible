@@ -24,13 +24,13 @@
 - name: install - Herunterladen der OLSR2 Debian-Packete
   get_url:
     url: "{{ olsr2_debian_url }}/{{ olsr2_image }}_{{ olsr2_debian_olsrd2_versions[ansible_facts.distribution_major_version] }}_{{ olsr2_debian_platforms[ansible_facts.architecture] }}+deb{{ ansible_facts.distribution_major_version }}.deb"
-    dest: "{{ olsr2_image }}.deb"
+    dest: "/tmp/{{ olsr2_image }}.deb"
     mode: "0644"
   when: olsr2_needs_install
 
 - name: install - Installiere die OLSR2 Debian-Pakete
-  shell: 
-    cmd: "apt-get install -y /tmp/{{ olsr2_image }}.deb"
+  apt:
+    deb: "/tmp/{{ olsr2_image }}.deb"
+    state: present
   when: olsr2_needs_install
-  changed_when: olsr2_needs_install
-  notify: start olsrd2
+  notify: restart olsrd2
