@@ -56,8 +56,13 @@
       when: olsr_needs_install
 
     - name: install - Installiere die OLSR Debian-Pakete
-      shell: 
-        cmd: "apt-get install -y /tmp/{{ olsr_image }}.deb /tmp/{{ olsr_image_plugins }}.deb"
+      command:
+        argv:
+          - apt-get
+          - install
+          - -y
+          - "/tmp/{{ olsr_image }}.deb"
+          - "/tmp/{{ olsr_image_plugins }}.deb"
       when: olsr_needs_install
       changed_when: olsr_needs_install
       notify: start olsrd
