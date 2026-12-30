@@ -1,9 +1,9 @@
 [gateway_server]
-erina.on-i.de
-megumi.on-i.de
-subaru.on-i.de
-gai.on-i.de
-itsuki.on-i.de
+erina.opennet-initiative.de
+megumi.opennet-initiative.de
+subaru.opennet-initiative.de
+gai.opennet-initiative.de
+itsuki.opennet-initiative.de
 
 [ae22]
 aqua.on
@@ -29,9 +29,9 @@ kinjo.on
 minato.on
 
 [hetzner]
-akito.on-i.de
+akito.opennet-initiative.de
 crimson.on
 hikaru.on
 tenkawa.on
 kazama.on
-misumaru.on-i.de
+misumaru.opennet-initiative.de

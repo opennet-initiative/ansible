@@ -31,7 +31,7 @@
       when: apache2_sites is defined
     - role: mail-delivery
 
-- hosts: ryoko.on:aqua.on:tamago.on:akito.on-i.de
+- hosts: ryoko.on:aqua.on:tamago.on:akito.opennet-initiative.de
   roles:
     - nameserver-resolver
     - virtualization-server
@@ -85,7 +85,7 @@
   tags:
     - mailinglist-server
 
-- hosts: gai.on-i.de
+- hosts: gai.opennet-initiative.de
   roles:
     - role: wireguard-server
       tags: wireguard-server
@@ -122,7 +122,7 @@
   roles:
     - ping-primary
 
-- hosts: misumaru.on-i.de
+- hosts: misumaru.opennet-initiative.de
   roles:
     - role: mail-server
       tags: mail-server
