@@ -11,19 +11,25 @@
     Willkommen. Dies ist der {{ monitor_name }} Dienst.
     <h3>API</h3>
     <span style="background-color:#eeeeee;padding:5px">
-    Please go to the / Bitte benutze unseren <a href="{{ api_url }}">API</a> Service.
+    Please go to the / Bitte benutze unseren <a href="{{ monitor_url_api }}">API</a> Service.
     </span>
     <h3>Monitoring</h3>
     <ul>
-    <li> <a href="{{ ping_url }}">ping Monitoring</a> </li>
-    <li> <a href="/{{ monitor_nodestatus }}">nodestatus Monitoring</a> </li>
-    <li> <a href="{{ dev_url }}">buildbot Monitoring</a> </li>
-    <li> <a href="{{ monitor_url_internal }}">munin Monitoring</a> - <i>Login Required / Anmeldung erforderlich</i></li>
+    {% for label, url in monitor_url_list.items() %}
+    <li> <a href="{{ url }}">{{ label }}</a> </li>
+    {% endfor %}
+    <li>Opennet VPN</li>
+      <ul>
+      {% for server in groups['gateway_server'] %}
+      <li> <a href="https://{{ server }}/vpnstatus/">{{ server.split('.')[0] }}</a> </li>
+      {% endfor %}
+      </ul>
+    <li> <a href="{{ monitor_url_internal }}">Opennet munin</a> - <i>Login Required / Anmeldung erforderlich</i></li>
     </ul>
     <p>
     Mehr Informationen / More information: 
     <a href="https://docs.opennet-initiative.de/wiki/Opennet_Monitor">Dokumentation</a> / 
-    <a href="https://docs.opennet-initiative.de/wiki/Impressum">Impressum </a
+    <a href="https://docs.opennet-initiative.de/wiki/Impressum">Impressum </a>
     </p>
     <p>
     <img src="Opennet_logo_quer.gif" alt="Opennet Logo">

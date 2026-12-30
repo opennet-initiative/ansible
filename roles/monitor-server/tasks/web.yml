@@ -6,6 +6,7 @@
     group: "{{ monitor_web_user }}"
   with_items:
     - "{{ monitor_web_path }}"
+    - "{{ monitor_web_path }}/{{ monitor_web_nodestatus }}"
 
 - name: web - Opennet Logo / Favicon kopieren
   copy: 

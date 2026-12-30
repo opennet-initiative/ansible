@@ -13,4 +13,4 @@
     name: on-node-status
     minute: "*"
     user: www-data
-    job: "chronic python3 /usr/local/sbin/on-node-status.py --output {{ monitor_web_path }}/{{ monitor_nodestatus }}"
+    job: "chronic python3 /usr/local/sbin/on-node-status.py --output {{ monitor_web_path }}/{{ monitor_web_nodestatus }}/index.html"

@@ -1,10 +1,16 @@
 monitor_name: "Opennet Monitoring"
-monitor_url_internal: "https://monitor-internal.opennet-initiative.de/"
-monitor_url_mesh: "https://monitor.on"
 monitor_web_user: "www-data"
 monitor_web_path: "/var/www/monitor"
-monitor_nodestatus: "opennet-status.html"
+monitor_web_nodestatus: "nodestatus"
 
-api_url: "https://api.opennet-initiative.de/"
-ping_url: "https://ping.opennet-initiative.de/"
-dev_url: "https://dev.opennet-initiative.de/"
+monitor_url_api: "https://api.opennet-initiative.de/"
+
+monitor_url_list:
+  "Opennet Nodestatus" : "/{{ monitor_web_nodestatus}}/"
+  "Opennet Ping" : "https://ping.opennet-initiative.de"
+  "Opennnet DEV" : "https://dev.opennet-initiative.de"
+  "Opennet CA": "https://ca-internal.opennet-initiative.de/csr.html"
+
+monitor_url_internal: "https://monitor-internal.opennet-initiative.de/"
+
+monitor_gw_hosts: "gateway_server"
