@@ -1,0 +1,12 @@
+###############################################################################
+# {{ ansible_managed }}
+###############################################################################
+# Regular admin keys
+{% for keyfile in query('ansible.builtin.fileglob', 'public_keys/admins/*.pub') | sort %}
+environment="SSH_USER={{ keyfile | basename | regex_replace('\.pub$', '') }}" {{ lookup('ansible.builtin.file', keyfile) | trim }}
+{% endfor %}
+# Backup keys: read-only rrsync restriction
+{% for keyfile in query('ansible.builtin.fileglob', 'public_keys/backup/*.pub') | sort %}
+command="rrsync -ro /" environment="SSH_USER={{ keyfile | basename | regex_replace('\.pub$', '') }}" {{ lookup('ansible.builtin.file', keyfile) | trim }}
+{% endfor %}
+# End

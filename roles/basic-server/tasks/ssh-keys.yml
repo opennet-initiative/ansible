@@ -1,0 +1,16 @@
+- name: ssh-keys - Verzeichnis anlegen
+  file:
+    path: /root/.ssh
+    state: directory
+    owner: root
+    group: root
+    mode: "0700"
+
+- name: ssh-keys - Erlaube SSH Keys (Admins, Backup) 
+  template:
+    src: authorized_keys
+    dest: /root/.ssh/authorized_keys
+    owner: root
+    group: root
+    mode: "0600"
+    backup: true

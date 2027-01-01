@@ -1,0 +1,35 @@
+# ohne diese Einstellung werden SSH-Schluessel mit Umgebungsvariablen abgelehnt
+- name: ssh-config - Setzen von Umgebungsvariablen erlauben
+  lineinfile:
+    dest: /etc/ssh/sshd_config
+    regexp: "^PermitUserEnvironment.*$"
+    line: "PermitUserEnvironment yes"
+  register: sshd_allow_user_environment
+
+# Wir muessen den SSH-Server sofort neustarten, da wir andernfalls die
+# nachfolgend uebertragenen ssh-Schluessel (mit gesetzten Umgebungsvariablen)
+# nicht mehr fuer weitere Logins (auch nicht fuer ansible) verwenden koennen.
+- name: ssh-config - sshd-Neustart fuer ssh-Schluessel mit Umgebungsvariablen
+  service:
+    name: ssh
+    state: restarted
+  when: sshd_allow_user_environment.changed
+
+- name: ssh-config - Schluessel-Fingerprint bei login-Vorgaengen via syslog speichern
+  replace:
+    dest: /etc/ssh/sshd_config
+    regexp: "^LogLevel.*$"
+    replace: "LogLevel VERBOSE"
+  notify: restart ssh
+
+- name: ssh-config - root-Login nur mit Schluessel erlauben
+  replace:
+    dest: /etc/ssh/sshd_config
+    regexp: "^PermitRootLogin.*$"
+    replace: "PermitRootLogin without-password"
+  notify: restart ssh
+
+- name: ssh-config - Shell-Konfiguration (z.B. History)
+  copy:
+    src: profile.d/on-basic-server.sh
+    dest: /etc/profile.d/
