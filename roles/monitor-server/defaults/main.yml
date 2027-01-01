@@ -9,7 +9,8 @@ monitor_url_list:
   "Opennet Nodestatus" : "/{{ monitor_web_nodestatus}}/"
   "Opennet Ping" : "https://ping.opennet-initiative.de"
   "Opennnet DEV" : "https://dev.opennet-initiative.de"
-  "Opennet CA": "https://ca-internal.opennet-initiative.de/csr.html"
+  "Opennet CA": "https://ca.opennet-initiative.de/csr.html"
+  "Opennet Map": "https://map.opennet-initiative.de"
 
 monitor_url_internal: "https://monitor-internal.opennet-initiative.de/"
 
