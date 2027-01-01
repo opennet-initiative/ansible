@@ -1,0 +1,4 @@
+- name: cron - Übertrage rsnapshot Cron-Job Datei
+  template:
+    src: rsnapshot.cron
+    dest: /etc/cron.d/rsnapshot

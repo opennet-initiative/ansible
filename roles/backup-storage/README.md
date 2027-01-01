@@ -5,6 +5,7 @@ Konfiguration von Backup-Servern im Opennet.
 * auf dem Backup-Server wird ein SSH-Schlüssel erzeugt (siehe backup_storage_ssh_public_key_path)
 * auf allen zu sichernden Hosts wird der ssh-Schlüssel für den root-Login importiert (beschränkt
   auf das rrsync-Kommando)
+* den Schlüssel zusätzlich in der Ansible Rolle "basic-server" unter files/backup hinterlegen!
 * die öffentlichen Schlüssel der SSH-Server der zu sichernden Hosts werden auf dem Backup-Server
   in die known_hosts-Datei importiert
 

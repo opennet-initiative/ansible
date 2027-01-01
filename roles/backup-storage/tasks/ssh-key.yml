@@ -1,0 +1,13 @@
+- name: ssh-key - Vorhandenen rsnapshot Backup SSH-Schlüssel ermitteln
+  stat:
+    path: "{{ backup_storage_sshkey_path }}"
+  register: ssh_key_stat
+
+- name: ssh-key - Erzeuge rsnapshot Backup SSH-Schlüssel
+  user:
+    name: root
+    generate_ssh_key: true
+    ssh_key_type: "{{ backup_storage_sshkey_type }}"
+    ssh_key_comment: "{{ backup_storage_sshkey_name }}"
+    ssh_key_file: "{{ backup_storage_sshkey_path }}"
+  when: not ssh_key_stat.stat.exists

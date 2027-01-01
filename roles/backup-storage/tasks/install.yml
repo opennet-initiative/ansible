@@ -1,0 +1,18 @@
+- name: install - Installiere rsnapshot Paket (bis Buster)
+  apt: 
+    pkg: rsnapshot 
+  when: ansible_facts['distribution_major_version']|int <= 10
+
+# TODO: Bei Debian Bullseye ist rsnapshot entfernt worden
+# https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=986709
+# Wir nutzen daher ein Upstream DEB Paket abgelegt unter:
+#  https://downloads.opennet-initiative.de/debian/
+- name: rsnapshot - installieren (ab Bullseye)
+  apt:
+    deb: "{{ rsnapshot_debian_url }}/{{ rsnapshot_debian11_file }}"
+  when: ansible_facts['distribution_major_version']|int >= 11
+
+- name: install - Übertrage rsnapshot Konfigurationsdatei
+  template:
+    src: rsnapshot.conf
+    dest: /etc/rsnapshot.conf

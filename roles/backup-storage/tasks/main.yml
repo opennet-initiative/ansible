@@ -1,5 +1,6 @@
-- include_tasks: rsnapshot.yml
-
+- include_tasks: install.yml
+- include_tasks: ssh-key.yml
+- include_tasks: cron.yml
 - include_tasks: encryption.yml
   when: backup_storage_crypto_device != ""
 
