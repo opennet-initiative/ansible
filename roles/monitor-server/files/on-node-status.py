@@ -29,6 +29,27 @@ STATUS_COLORS = {
     "offline": "#f4c7c3",
     "flapping": "#fff2cc",
 }
+# (URL-Vorlage, Bezeichnung, erlaubte Status). "Ping Graph" steht immer am Ende.
+LINK_TARGETS: list[tuple[str, str, tuple[str, ...]]] = [
+    ("https://docs.opennet-initiative.de/wiki/AP{x}.{y}", "Wiki", STATUSES),
+    ("https://api.opennet-initiative.de/api/v1/accesspoint/{ip}", "API", STATUSES),
+    (
+        "https://monitor-internal.opennet-initiative.de/ap/AP{x}.{y}/index.html",
+        "Munin",
+        ("online",),
+    ),
+    ("https://map.opennet-initiative.de/?ip={ip}", "Map / Karte", ("online", "flapping")),
+    (
+        "https://ping.opennet-initiative.de/?target=Opennet-Access-Points-Online.{x}-{y}-aps-on",
+        "Ping",
+        ("online",),
+    ),
+    (
+        "https://ping.opennet-initiative.de/?target=Opennet-Access-Points-Flapping.{x}-{y}-aps-on",
+        "Ping",
+        ("flapping",),
+    ),
+]
 BERLIN = ZoneInfo("Europe/Berlin")
 UTC_MIN = datetime.min.replace(tzinfo=timezone.utc)
 OUTPUT_PATH = Path(__file__).resolve().with_name("opennet-status.html")
@@ -50,6 +71,10 @@ class AccessPoint:
     @property
     def name(self) -> str:
         return f"AP{self.opennet_id}"
+
+    @property
+    def ip_address(self) -> str:
+        return f"192.168.{self.x}.{self.y}"
 
 
 Fetcher = Callable[[str], list[dict[str, Any]]]
@@ -193,7 +218,16 @@ def fetch_status(status: str, timeout: float = 30.0) -> list[dict[str, Any]]:
 
 def format_absolute(value: datetime) -> str:
     """Formatiert einen Zeitpunkt in Europe/Berlin."""
-    return value.astimezone(BERLIN).strftime("%d.%m.%Y, %H:%M Uhr")
+    return value.astimezone(BERLIN).strftime("%d.%m.%Y, %H:%M")
+
+
+def format_footer_timestamp(value: datetime) -> str:
+    """Formatiert den Stand englisch, z. B. 'Fri 1 Jan 19:22:37 CET 2027'."""
+    local = value.astimezone(BERLIN)
+    return (
+        f"{local:%a} {local.day} {local:%b} "
+        f"{local:%H:%M:%S} {local:%Z} {local.year}"
+    )
 
 
 def format_utc_iso(value: datetime) -> str:
@@ -342,6 +376,10 @@ RELATIVE_TIME_SCRIPT = """
 })();
 """.strip()
 
+def _render_name(access_point: AccessPoint) -> str:
+    """Verlinkt den Knotennamen auf https://x.y.aps.on."""
+    url = f"https://{access_point.x}.{access_point.y}.aps.on"
+    return f'<a href="{html.escape(url, quote=True)}">{html.escape(access_point.name)}</a>'
 
 def _render_last_seen(access_point: AccessPoint, now: datetime) -> str:
     if access_point.last_seen is None:
@@ -358,6 +396,23 @@ def _render_last_seen(access_point: AccessPoint, now: datetime) -> str:
     )
 
 
+def _render_links(access_point: AccessPoint) -> str:
+    """Erzeugt die kommagetrennte Linkliste passend zum Status."""
+    links = []
+    for template, label, allowed_statuses in LINK_TARGETS:
+        if access_point.status not in allowed_statuses:
+            continue
+        url = template.format(
+            x=access_point.x,
+            y=access_point.y,
+            ip=access_point.ip_address,
+        )
+        links.append(
+            f'<a href="{html.escape(url, quote=True)}">{html.escape(label)}</a>'
+        )
+    return ", ".join(links)
+
+
 def render_html(access_points: list[AccessPoint], generated_at: datetime) -> str:
     """Rendert eine eigenständige HTML-Datei im schlichten Tabellenstil."""
     now = generated_at.astimezone(timezone.utc)
@@ -368,19 +423,20 @@ def render_html(access_points: list[AccessPoint], generated_at: datetime) -> str
         color = STATUS_COLORS.get(access_point.status, "#ffffff")
         rows.append(
             "    <tr>"
-            f"<td>{html.escape(access_point.name)}</td>"
+            f"<td>{_render_name(access_point)}</td>"
             f'<td bgcolor="{color}">{status}</td>'
             f"<td>{_render_last_seen(access_point, now)}</td>"
+            f"<td>{_render_links(access_point)}</td>"
             "</tr>"
         )
 
     if not rows:
         rows.append(
-            '<tr><td colspan="3">Keine Access Points gefunden.</td></tr>'
+            '<tr><td colspan="4">No nodes found. / Keine Teilnehmer gefunden.</td></tr>'
         )
 
     generated_iso = format_utc_iso(now)
-    generated_absolute = html.escape(format_absolute(now))
+    generated_footer = html.escape(format_footer_timestamp(now))
     table_rows = "\n".join(rows)
 
     return f"""<!doctype html>
@@ -388,23 +444,28 @@ def render_html(access_points: list[AccessPoint], generated_at: datetime) -> str
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Opennet-Knotenstatus</title>
+<title>Opennet Node Status</title>
 </head>
 <body>
-<h1>Opennet-Knotenstatus</h1>
-<p>Datenstand: <time datetime="{generated_iso}">{generated_absolute}</time></p>
+<h2>Opennet Node Status</h2>
 <table border=1 cellspacing=0 cellpadding=2>
 <thead>
 <tr>
-<th data-sort-column="0" tabindex="0" role="button" aria-sort="none">Access Point <span data-sort-arrow aria-hidden="true">↕</span></th>
+<th data-sort-column="0" tabindex="0" role="button" aria-sort="none">Node / Teiln. <span data-sort-arrow aria-hidden="true">↕</span></th>
 <th data-sort-column="1" tabindex="0" role="button" aria-sort="none">Status <span data-sort-arrow aria-hidden="true">↕</span></th>
-<th data-sort-column="2" tabindex="0" role="button" aria-sort="none">Zuletzt gesehen <span data-sort-arrow aria-hidden="true">↕</span></th>
+<th data-sort-column="2" tabindex="0" role="button" aria-sort="none">Last seen / Zuletzt gesehen <span data-sort-arrow aria-hidden="true">↕</span></th>
+<th>Links</th>
 </tr>
 </thead>
 <tbody>
 {table_rows}
 </tbody>
 </table>
+<footer>
+<p>Last Update: <time datetime="{generated_iso}">{generated_footer}</time></p>
+<p>Back to <a href="https://monitor.opennet-initiative.de">Opennet Monitor</a>.</p>
+<img src="/Opennet_logo_quer.gif" alt="Opennet logo">
+</footer>
 <script>
 {RELATIVE_TIME_SCRIPT}
 </script>
@@ -479,10 +540,9 @@ def main() -> int:
         print(f"Fehler: {error}", file=sys.stderr)
         return 1
 
-    print(f"{count} Access Points nach {args.output} geschrieben.")
+    print(f"{count} Teilnehmer nach {args.output} geschrieben.")
     return 0
 
 
 if __name__ == "__main__":
     raise SystemExit(main())
-
