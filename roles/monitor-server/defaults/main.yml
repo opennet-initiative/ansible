@@ -3,14 +3,12 @@ monitor_web_user: "www-data"
 monitor_web_path: "/var/www/monitor"
 monitor_web_nodestatus: "nodestatus"
 
-monitor_url_api: "https://api.opennet-initiative.de/"
-
 monitor_url_list:
-  "Opennet Nodestatus" : "/{{ monitor_web_nodestatus}}/"
-  "Opennet Ping" : "https://ping.opennet-initiative.de"
-  "Opennnet DEV" : "https://dev.opennet-initiative.de"
-  "Opennet CA": "https://ca.opennet-initiative.de/ca.html"
+  "Opennet API" : "https://api.opennet-initiative.de"
   "Opennet Map": "https://map.opennet-initiative.de"
+  "Opennet Ping" : "https://ping.opennet-initiative.de"
+  "Opennet CA": "https://ca.opennet-initiative.de/ca.html"
+  "Opennnet DEV" : "https://dev.opennet-initiative.de"
 
 monitor_url_internal: "https://monitor-internal.opennet-initiative.de/"
 
